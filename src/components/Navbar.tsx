@@ -1,8 +1,15 @@
+<<<<<<< HEAD
 
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Phone, MapPin} from 'lucide-react';
+=======
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Phone, MapPin, ChevronDown } from 'lucide-react';
+>>>>>>> 4707671eaacd895754971fd416828028c74d78a3
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -69,11 +76,17 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3">
+<<<<<<< HEAD
               <img
   src="/logo-test.png"
   alt="Virat Sai Holidays"
   className="h-12 md:h-14 w-auto"
 />
+=======
+              <div className="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-primary-600 to-primary-800 rounded-xl flex items-center justify-center shadow-lg">
+                <span className="text-white font-bold text-lg md:text-xl">VS</span>
+              </div>
+>>>>>>> 4707671eaacd895754971fd416828028c74d78a3
               <div className="hidden sm:block">
                 <h1 className="text-lg md:text-xl font-bold text-gray-900">Virat Sai Holidays</h1>
                 <p className="text-xs text-gray-500">Tours & Travels</p>
