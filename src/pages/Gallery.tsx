@@ -121,8 +121,8 @@ export default function Gallery() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              { title: 'Kerala Backwaters Experience', thumbnail: 'https://images.pexels.com/photos/962464/pexels-photo-962464.jpeg?auto=compress&cs=tinysrgb&w=600' },
-              { title: 'Dubai Adventures', thumbnail: 'https://images.pexels.com/photos/1591373/pexels-photo-1591373.jpeg?auto=compress&cs=tinysrgb&w=600' }
+              { title: 'Gujarat Experience', thumbnail: 'https://plain-apac-prod-public.komododecks.com/202607/07/zqAUNRPmypbpUKkMkYbV/image.jpg' },
+              { title: 'Dubai Adventures', thumbnail: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/bcq3itvxy12dszxz2vtm.jpg' }
             ].map((video, idx) => (
               <motion.div
                 key={idx}

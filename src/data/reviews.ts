@@ -167,74 +167,80 @@ export const faqs = [
 export const galleryImages = [
   {
     id: '1',
-    src: 'https://images.pexels.com/photos/962464/pexels-photo-962464.jpeg?auto=compress&cs=tinysrgb&w=600',
-    title: 'Kerala Backwaters',
-    category: 'Domestic'
+    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/d2kw9cri1ixwyfzuuwyy.jpg',
+    title: '',
+    category: ''
   },
   {
     id: '2',
-    src: 'https://images.pexels.com/photos/1591373/pexels-photo-1591373.jpeg?auto=compress&cs=tinysrgb&w=600',
-    title: 'Dubai Skyline',
-    category: 'International'
+    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/c0hog8mbo1v2lr9dhtco.jpg',
+    title: '',
+    category: ''
   },
   {
     id: '3',
-    src: 'https://images.pexels.com/photos/375896/pexels-photo-375896.jpeg?auto=compress&cs=tinysrgb&w=600',
-    title: 'Kashmir Valley',
-    category: 'Domestic'
+    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/h5fjpdlunovtwhsd3u2p.jpg',
+  title: '',
+    category: ''
   },
   {
     id: '4',
-    src: 'https://images.pexels.com/photos/1371507/pexels-photo-1371507.jpeg?auto=compress&cs=tinysrgb&w=600',
-    title: 'Thailand Temple',
-    category: 'International'
+    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/bcq3itvxy12dszxz2vtm.jpg',
+    title: '',
+    category: ''
   },
   {
     id: '5',
-    src: 'https://images.pexels.com/photos/1000653/pexels-photo-1000653.jpeg?auto=compress&cs=tinysrgb&w=600',
-    title: 'Goa Beach',
-    category: 'Domestic'
+    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/um9itc5btuod6miqy1zi.jpg',
+  title: '',
+    category: ''
   },
   {
     id: '6',
-    src: 'https://images.pexels.com/photos/338515/pexels-photo-338515.jpeg?auto=compress&cs=tinysrgb&w=600',
-    title: 'Eiffel Tower',
-    category: 'International'
+    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/dvazu2auhkwtw0myhukd.jpg',
+    title: '',
+    category: ''
   },
   {
     id: '7',
-    src: 'https://images.pexels.com/photos/1329711/pexels-photo-1329711.jpeg?auto=compress&cs=tinysrgb&w=600',
-    title: 'Andaman Beach',
-    category: 'Domestic'
+    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/qfaphklwiyjbgcdf1pii.jpg',
+    title: '',
+    category: ''
   },
   {
     id: '8',
-    src: 'https://images.pexels.com/photos/2474626/pexels-photo-2474626.jpeg?auto=compress&cs=tinysrgb&w=600',
-    title: 'Bali Rice Terraces',
-    category: 'International'
+    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/a3vlrdbws9v07dby538v.jpg',
+    title: '',
+    category: ''
   },
   {
     id: '9',
-    src: 'https://images.pexels.com/photos/3581364/pexels-photo-3581364.jpeg?auto=compress&cs=tinysrgb&w=600',
-    title: 'Rajasthan Fort',
-    category: 'Domestic'
+    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/jg8sj3f84alzfchfypty.jpg',
+    title: '',
+    category: ''
   },
   {
     id: '10',
-    src: 'https://images.pexels.com/photos/1483052/pexels-photo-1483052.jpeg?auto=compress&cs=tinysrgb&w=600',
-    title: 'Maldives Resort',
-    category: 'International'
+    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/sjngoz5o0zzc0q004jdk.jpg',
+    title: '',
+    category: ''
   },
   {
     id: '11',
-    src: 'https://images.pexels.com/photos/2387871/pexels-photo-2387871.jpeg?auto=compress&cs=tinysrgb&w=600',
-    title: 'Sikkim Mountains',
-    category: 'Domestic'
+    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/zv6ydguxeiwwz0ktnqnv.jpg',
+    title: '',
+    category: ''
   },
   {
     id: '12',
-    src: 'https://images.pexels.com/photos/938339/pexels-photo-938339.jpeg?auto=compress&cs=tinysrgb&w=600',
-    title: 'Angkor Wat',
-    category: 'International'
-  }
+    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/g4fzvbayeps0kqhirk64.jpg',
+  title: '',
+    category: ''
+  },
+  {
+    id: '13',
+    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/fwcfp1d80kbyzagkuqch.jpg',
+  title: '',
+    category: ''
+  },
 ];
