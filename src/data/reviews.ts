@@ -167,79 +167,78 @@ export const faqs = [
 export const galleryImages = [
   {
     id: '1',
-    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/d2kw9cri1ixwyfzuuwyy.jpg',
+    src: "'/images/image1.jpg'",
     title: '',
     category: ''
   },
   {
     id: '2',
-    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/c0hog8mbo1v2lr9dhtco.jpg',
+    src: '',
     title: '',
     category: ''
   },
   {
     id: '3',
-    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/h5fjpdlunovtwhsd3u2p.jpg',
+    src: '',
   title: '',
     category: ''
   },
   {
     id: '4',
-    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/bcq3itvxy12dszxz2vtm.jpg',
-    title: '',
+    src: '',
     category: ''
   },
   {
     id: '5',
-    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/um9itc5btuod6miqy1zi.jpg',
+    src: '',
   title: '',
     category: ''
   },
   {
     id: '6',
-    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/dvazu2auhkwtw0myhukd.jpg',
+    src: '',
     title: '',
     category: ''
   },
   {
     id: '7',
-    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/qfaphklwiyjbgcdf1pii.jpg',
+    src: '',
     title: '',
     category: ''
   },
   {
     id: '8',
-    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/a3vlrdbws9v07dby538v.jpg',
+    src: '',
     title: '',
     category: ''
   },
   {
     id: '9',
-    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/jg8sj3f84alzfchfypty.jpg',
+    src: '',
     title: '',
     category: ''
   },
   {
     id: '10',
-    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/sjngoz5o0zzc0q004jdk.jpg',
+    src: '',
     title: '',
     category: ''
   },
   {
     id: '11',
-    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/zv6ydguxeiwwz0ktnqnv.jpg',
+    src: '',
     title: '',
     category: ''
   },
   {
     id: '12',
-    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/g4fzvbayeps0kqhirk64.jpg',
+    src: '',
   title: '',
     category: ''
   },
   {
     id: '13',
-    src: 'https://res.cloudinary.com/dtz0urit6/image/upload/f_jpg,q_auto/cloudinary-tools-uploads/fwcfp1d80kbyzagkuqch.jpg',
+    src: '',
   title: '',
     category: ''
   },
