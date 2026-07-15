@@ -167,54 +167,54 @@ export const faqs = [
 export const galleryImages = [
   {
     id: '1',
-    src: "'/images/image1.jpg'",
+    src: "/images/image1.png.png",
     title: '',
     category: ''
   },
   {
     id: '2',
-    src: '',
+    src: '/images/image2.png',
     title: '',
     category: ''
   },
   {
     id: '3',
-    src: '',
+    src: '/images/image3.png',
   title: '',
     category: ''
   },
   {
     id: '4',
-    src: '',
+    src: '/images/image4.png',
     category: ''
   },
   {
     id: '5',
-    src: '',
+     src: '/images/IMAGE 7.jpg',
   title: '',
     category: ''
   },
   {
     id: '6',
-    src: '',
+    src: '/images/IMAGE 5.jpg',
     title: '',
     category: ''
   },
   {
     id: '7',
-    src: '',
+    src: "/images/IMAGE 8.jpg",
     title: '',
     category: ''
   },
   {
     id: '8',
-    src: '',
+    src: '/images/IMAGE 9.jpg',
     title: '',
     category: ''
   },
   {
     id: '9',
-    src: '',
+    src: '/images/IMAGE 6.jpg',
     title: '',
     category: ''
   },
