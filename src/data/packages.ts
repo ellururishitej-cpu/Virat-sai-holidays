@@ -133,7 +133,7 @@ export const domesticPackages: Package[] = [
     destination: 'Delhi/Agra',
     duration: '3N/4D',
     places: ['Delhi', 'Agra', 'Fatehpur Sikri'],
-    image: 'https://imgs.search.brave.com/pgachAnGdhaSsMYj5SDUOsBbTzKaH0zGx5RHE9fbujc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9scC1j/bXMtcHJvZHVjdGlv/bi5pbWdpeC5uZXQv/MjAyMy0xMC9TdG9j/a3N5dHhwZmRiNTY4/MjVVYWczMDBNZWRp/dW01NzIxNzEtUkZD/LmpwZz9hdXRvPWZv/cm1hdCxjb21wcmVz/cyZxPTcyJnc9MTQ0/MCZmaXQ9Y3JvcCZj/cm9wPWZhY2VzLGVk/Z2VzJmFyPTkxMjo1/NTA',
+    image: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&q=80',
     type: 'domestic',
     highlights: ['Taj Mahal', 'Red Fort', 'Qutub Minar', 'Agra Fort']
   },
