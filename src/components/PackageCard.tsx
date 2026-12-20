@@ -22,6 +22,7 @@ export default function PackageCard({ pkg, onClick }: PackageCardProps) {
         <img
           src={pkg.image}
           alt={pkg.name}
+          loading="lazy"
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -76,6 +77,18 @@ export default function PackageCard({ pkg, onClick }: PackageCardProps) {
             <span>{pkg.highlights.slice(0, 2).join(' • ')}</span>
           </div>
         )}
+
+        {/* Price / enquiry prompt */}
+        <p className="mb-4 text-sm">
+          {pkg.price ? (
+            <>
+              <span className="text-gray-500">Starting from </span>
+              <span className="font-bold text-primary-700">{pkg.price}</span>
+            </>
+          ) : (
+            <span className="font-medium text-primary-700">Call / WhatsApp for best price</span>
+          )}
+        </p>
 
         {/* Buttons */}
         <div className="flex gap-2">

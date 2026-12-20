@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Twitter, Youtube, ArrowUp } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, MessageCircle, ArrowUp } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 export default function Footer() {
@@ -37,18 +37,17 @@ export default function Footer() {
               <p className="text-gray-400 leading-relaxed">
                 Your trusted travel partner for domestic and international tours. We make your travel dreams come true with personalized service and expert planning.
               </p>
+              {/* Real contact channels only. Add social profile links here
+                  once Rishi shares the actual Facebook/Instagram/YouTube URLs. */}
               <div className="flex gap-4 pt-4">
-                <a href="#" className="w-10 h-10 bg-gray-800 hover:bg-primary-600 rounded-lg flex items-center justify-center transition-colors">
-                  <Facebook size={18} />
+                <a href="https://wa.me/918919032184?text=Hi, I would like to inquire about tour packages." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="w-10 h-10 bg-gray-800 hover:bg-green-600 rounded-lg flex items-center justify-center transition-colors">
+                  <MessageCircle size={18} />
                 </a>
-                <a href="#" className="w-10 h-10 bg-gray-800 hover:bg-primary-600 rounded-lg flex items-center justify-center transition-colors">
-                  <Instagram size={18} />
+                <a href="tel:+918919032184" aria-label="Call us" className="w-10 h-10 bg-gray-800 hover:bg-primary-600 rounded-lg flex items-center justify-center transition-colors">
+                  <Phone size={18} />
                 </a>
-                <a href="#" className="w-10 h-10 bg-gray-800 hover:bg-primary-600 rounded-lg flex items-center justify-center transition-colors">
-                  <Twitter size={18} />
-                </a>
-                <a href="#" className="w-10 h-10 bg-gray-800 hover:bg-primary-600 rounded-lg flex items-center justify-center transition-colors">
-                  <Youtube size={18} />
+                <a href="mailto:viratsaiholidays@gmail.com" aria-label="Email us" className="w-10 h-10 bg-gray-800 hover:bg-primary-600 rounded-lg flex items-center justify-center transition-colors">
+                  <Mail size={18} />
                 </a>
               </div>
             </div>
@@ -71,13 +70,13 @@ export default function Footer() {
             <div>
               <h4 className="text-white font-semibold mb-6 text-lg">Popular Packages</h4>
               <ul className="space-y-3">
-                <li><Link to="/domestic" className="hover:text-primary-400 transition-colors">Kerala Tour</Link></li>
-                <li><Link to="/domestic" className="hover:text-primary-400 transition-colors">Kashmir Valley</Link></li>
-                <li><Link to="/international" className="hover:text-primary-400 transition-colors">Dubai Tour</Link></li>
-                <li><Link to="/international" className="hover:text-primary-400 transition-colors">Thailand Tour</Link></li>
-                <li><Link to="/international" className="hover:text-primary-400 transition-colors">Singapore Tour</Link></li>
-                <li><Link to="/international" className="hover:text-primary-400 transition-colors">Europe Tour</Link></li>
-                <li><Link to="/domestic" className="hover:text-primary-400 transition-colors">Andaman Islands</Link></li>
+                <li><Link to="/domestic?package=kerala" className="hover:text-primary-400 transition-colors">Kerala Tour</Link></li>
+                <li><Link to="/domestic?package=srinagar" className="hover:text-primary-400 transition-colors">Kashmir Tour</Link></li>
+                <li><Link to="/international?package=dubai" className="hover:text-primary-400 transition-colors">Dubai Tour</Link></li>
+                <li><Link to="/international?package=thailand" className="hover:text-primary-400 transition-colors">Thailand Tour</Link></li>
+                <li><Link to="/international?package=singapore" className="hover:text-primary-400 transition-colors">Singapore Tour</Link></li>
+                <li><Link to="/international?package=europe" className="hover:text-primary-400 transition-colors">Europe Tour</Link></li>
+                <li><Link to="/domestic?package=andaman" className="hover:text-primary-400 transition-colors">Andaman Tour</Link></li>
               </ul>
             </div>
 
@@ -142,7 +141,7 @@ export default function Footer() {
       {/* Scroll to Top Button */}
       <button
         onClick={scrollToTop}
-        className={`fixed bottom-24 right-6 w-12 h-12 bg-primary-600 hover:bg-primary-700 text-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 z-40 ${
+        className={`fixed bottom-20 right-4 w-11 h-11 bg-primary-600 hover:bg-primary-700 text-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 z-40 ${
           showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >

@@ -1,17 +1,22 @@
 import { useState } from 'react';
+import usePageMeta from '../hooks/usePageMeta';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   MapPin, Users, Globe, Award, ArrowRight, Star, Phone,
-  Plane, Shield, Headphones, Clock, ChevronRight
+  Plane, Shield, Headphones, ChevronRight
 } from 'lucide-react';
 import PackageCard from '../components/PackageCard';
 import PackageModal from '../components/PackageModal';
 import ReviewCard from '../components/ReviewCard';
-import { domesticPackages, internationalPackages, Package } from '../data/packages';
+import { allPackages, domesticPackages, internationalPackages, Package } from '../data/packages';
 import { reviews, stats } from '../data/reviews';
 
 export default function Home() {
+  usePageMeta(
+    'Virat Sai Holidays - Best Tours & Travels in Kurnool | Domestic & International Packages',
+    'Virat Sai Holidays offers domestic and international tour packages from Kurnool & Anantapur — Kerala, Kashmir, Dubai, Thailand, Singapore and more. Call +91 8919032184.'
+  );
   const [selectedPackage, setSelectedPackage] = useState<Package | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -20,7 +25,8 @@ export default function Home() {
     ...internationalPackages.slice(0, 4)
   ];
 
-  const filteredPackages = featuredPackages.filter(pkg =>
+  // Searching looks across every package, not just the featured ones.
+  const filteredPackages = (searchQuery.trim() ? allPackages : featuredPackages).filter(pkg =>
     pkg.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
     pkg.destination.toLowerCase().includes(searchQuery.toLowerCase()) ||
     pkg.places.some(p => p.toLowerCase().includes(searchQuery.toLowerCase()))
@@ -40,7 +46,7 @@ export default function Home() {
     {
       icon: Shield,
       title: 'Trusted Service',
-      description: '10,000+ happy travelers trust us for their journeys'
+      description: 'Personalised service from our Kurnool & Anantapur team'
     },
     {
       icon: Plane,
@@ -100,7 +106,10 @@ export default function Home() {
                   className="w-full pl-12 pr-4 py-4 rounded-xl border-2 border-white/20 bg-white/10 backdrop-blur-md text-white placeholder-gray-300 focus:outline-none focus:border-secondary-400 transition-colors"
                 />
               </div>
-              <button className="px-8 py-4 bg-secondary-500 hover:bg-secondary-600 text-white rounded-xl font-semibold transition-colors flex items-center justify-center gap-2">
+              <button
+                onClick={() => document.getElementById('packages')?.scrollIntoView({ behavior: 'smooth' })}
+                className="px-8 py-4 bg-secondary-500 hover:bg-secondary-600 text-white rounded-xl font-semibold transition-colors flex items-center justify-center gap-2"
+              >
                 Explore Packages
                 <ArrowRight size={20} />
               </button>
@@ -116,22 +125,22 @@ export default function Home() {
               <div className="flex items-center gap-2">
                 <Users className="text-secondary-400" size={24} />
                 <div>
-                  <p className="text-2xl font-bold">{stats.happyTravelers}</p>
-                  <p className="text-sm text-gray-300">Happy Travelers</p>
+                  <p className="text-2xl font-bold">{stats.packages}</p>
+                  <p className="text-sm text-gray-300">Tour Packages</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <Globe className="text-secondary-400" size={24} />
                 <div>
-                  <p className="text-2xl font-bold">{stats.destinations}</p>
-                  <p className="text-sm text-gray-300">Destinations</p>
+                  <p className="text-2xl font-bold">{stats.placesCovered}</p>
+                  <p className="text-sm text-gray-300">Places Covered</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <Star className="text-secondary-400" size={24} />
                 <div>
-                  <p className="text-2xl font-bold">{stats.rating}</p>
-                  <p className="text-sm text-gray-300">Rating</p>
+                  <p className="text-2xl font-bold">{stats.rating}/5</p>
+                  <p className="text-sm text-gray-300">{stats.reviewCount} Traveler Reviews</p>
                 </div>
               </div>
             </motion.div>
@@ -156,7 +165,7 @@ export default function Home() {
       </section>
 
       {/* Popular Packages Section */}
-      <section className="py-16 md:py-24 bg-gray-50">
+      <section id="packages" className="py-16 md:py-24 bg-gray-50 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -173,6 +182,32 @@ export default function Home() {
             </p>
           </motion.div>
 
+          {filteredPackages.length === 0 ? (
+            <div className="text-center py-12">
+              <p className="text-xl font-semibold text-gray-900 mb-2">
+                No packages found for “{searchQuery}”
+              </p>
+              <p className="text-gray-500 mb-6">
+                Try another destination, or ask us — we customise tours too.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-medium transition-colors"
+                >
+                  Clear Search
+                </button>
+                <a
+                  href={`https://wa.me/918919032184?text=${encodeURIComponent(`Hi, I'm looking for a tour to ${searchQuery}. Please share details.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-xl font-medium transition-colors"
+                >
+                  Ask on WhatsApp
+                </a>
+              </div>
+            </div>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {filteredPackages.slice(0, 8).map((pkg) => (
               <PackageCard
@@ -182,6 +217,7 @@ export default function Home() {
               />
             ))}
           </div>
+          )}
 
           <div className="text-center mt-12">
             <Link
@@ -234,65 +270,23 @@ export default function Home() {
               className="relative"
             >
               <img
-                src="https://images.pexels.com/photos/375896/pexels-photo-375896.jpeg?auto=compress&cs=tinysrgb&w=800"
-                alt="Travel Experience"
+                src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80"
+                alt="Planning a trip with a map and camera"
+                loading="lazy"
                 className="rounded-2xl shadow-2xl"
               />
               {/* Stats Card */}
               <div className="absolute -bottom-8 -left-8 bg-white rounded-2xl shadow-xl p-6">
                 <div className="flex items-center gap-4">
                   <div className="w-16 h-16 bg-success-500 rounded-xl flex items-center justify-center">
-                    <Users className="text-white" size={32} />
+                    <Star className="text-white fill-white" size={32} />
                   </div>
                   <div>
-                    <p className="text-3xl font-bold text-gray-900">{stats.happyTravelers}</p>
-                    <p className="text-gray-500">Happy Travelers</p>
+                    <p className="text-3xl font-bold text-gray-900">{stats.rating}/5</p>
+                    <p className="text-gray-500">from {stats.reviewCount} traveler reviews</p>
                   </div>
                 </div>
               </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-16 bg-gradient-to-r from-primary-700 to-primary-900">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <p className="text-4xl md:text-5xl font-bold text-white">{stats.happyTravelers}</p>
-              <p className="text-primary-200 mt-2">Happy Travelers</p>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-            >
-              <p className="text-4xl md:text-5xl font-bold text-white">{stats.destinations}</p>
-              <p className="text-primary-200 mt-2">Destinations</p>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-            >
-              <p className="text-4xl md:text-5xl font-bold text-white">{stats.tours}</p>
-              <p className="text-primary-200 mt-2">Tours Conducted</p>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-            >
-              <p className="text-4xl md:text-5xl font-bold text-white">{stats.rating}</p>
-              <p className="text-primary-200 mt-2">Customer Rating</p>
             </motion.div>
           </div>
         </div>
@@ -318,7 +312,7 @@ export default function Home() {
                 ))}
               </div>
               <span className="text-2xl font-bold text-gray-900">{stats.rating}</span>
-              <span className="text-gray-500">/5 Rating</span>
+              <span className="text-gray-500">/5 from {stats.reviewCount} reviews</span>
             </div>
           </motion.div>
 

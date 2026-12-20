@@ -1,3 +1,5 @@
+import { allPackages } from './packages';
+
 export interface Review {
   id: string;
   name: string;
@@ -84,11 +86,23 @@ export const reviews: Review[] = [
   }
 ];
 
+/**
+ * Honest, verifiable stats only — derived from the data actually on
+ * this site (the testimonials above and the package catalogue), not
+ * marketing round numbers. Update by adding real reviews/packages,
+ * or replace with figures Rishi can back up (e.g. Google rating).
+ */
+const averageRating =
+  reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
+
 export const stats = {
-  happyTravelers: '10,000+',
-  destinations: '50+',
-  tours: '100+',
-  rating: '4.7'
+  /** Average of the testimonials shown on this site. */
+  rating: averageRating.toFixed(1),
+  reviewCount: String(reviews.length),
+  packages: String(allPackages.length),
+  placesCovered: String(
+    new Set(allPackages.flatMap((pkg) => pkg.places)).size
+  ),
 };
 
 export const services = [
@@ -165,81 +179,13 @@ export const faqs = [
 ];
 
 export const galleryImages = [
-  {
-    id: '1',
-    src: "/images/image1.png.png",
-    title: '',
-    category: ''
-  },
-  {
-    id: '2',
-    src: '/images/image2.png',
-    title: '',
-    category: ''
-  },
-  {
-    id: '3',
-    src: '/images/image3.png',
-  title: '',
-    category: ''
-  },
-  {
-    id: '4',
-    src: '/images/image4.png',
-    category: ''
-  },
-  {
-    id: '5',
-     src: '/images/IMAGE 7.jpg',
-  title: '',
-    category: ''
-  },
-  {
-    id: '6',
-    src: '/images/IMAGE 5.jpg',
-    title: '',
-    category: ''
-  },
-  {
-    id: '7',
-    src: "/images/IMAGE 8.jpg",
-    title: '',
-    category: ''
-  },
-  {
-    id: '8',
-    src: '/images/IMAGE 9.jpg',
-    title: '',
-    category: ''
-  },
-  {
-    id: '9',
-    src: '/images/IMAGE 6.jpg',
-    title: '',
-    category: ''
-  },
-  {
-    id: '10',
-    src: '',
-    title: '',
-    category: ''
-  },
-  {
-    id: '11',
-    src: '',
-    title: '',
-    category: ''
-  },
-  {
-    id: '12',
-    src: '',
-  title: '',
-    category: ''
-  },
-  {
-    id: '13',
-    src: '',
-  title: '',
-    category: ''
-  },
+  { id: '1', src: '/images/image1.png.png', title: 'Group tour at the Statue of Unity', category: 'Domestic' },
+  { id: '2', src: '/images/image2.png', title: 'Group tour moments', category: '' },
+  { id: '3', src: '/images/image3.png', title: 'Pilgrimage group tour', category: 'Domestic' },
+  { id: '4', src: '/images/image4.png', title: 'Group tour at Batu Caves, Malaysia', category: 'International' },
+  { id: '5', src: '/images/IMAGE 7.jpg', title: 'Temple visit on tour', category: '' },
+  { id: '6', src: '/images/IMAGE 5.jpg', title: 'Hill station group tour', category: '' },
+  { id: '7', src: '/images/IMAGE 8.jpg', title: 'Group tour moments', category: '' },
+  { id: '8', src: '/images/IMAGE 9.jpg', title: 'Temple visit on tour', category: '' },
+  { id: '9', src: '/images/IMAGE 6.jpg', title: 'Group at the airport', category: '' },
 ];

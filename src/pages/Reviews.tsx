@@ -1,10 +1,15 @@
 import { motion } from 'framer-motion';
+import usePageMeta from '../hooks/usePageMeta';
 import { Star, Quote, ChevronLeft, ChevronRight, User } from 'lucide-react';
 import { useState } from 'react';
 import ReviewCard from '../components/ReviewCard';
 import { reviews, stats } from '../data/reviews';
 
 export default function Reviews() {
+  usePageMeta(
+    'Customer Reviews | Virat Sai Holidays',
+    'Read reviews from travelers who toured with Virat Sai Holidays, Kurnool.'
+  );
   const [currentPage, setCurrentPage] = useState(0);
   const reviewsPerPage = 6;
   const totalPages = Math.ceil(reviews.length / reviewsPerPage);
@@ -49,7 +54,7 @@ export default function Reviews() {
                 </div>
                 <span className="text-5xl font-bold text-white">{stats.rating}</span>
               </div>
-              <p className="text-primary-200">Based on {reviews.length}+ reviews</p>
+              <p className="text-primary-200">Based on {reviews.length} traveler reviews</p>
             </div>
           </motion.div>
         </div>
@@ -159,8 +164,8 @@ export default function Reviews() {
               <div className="w-16 h-16 bg-success-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <User className="text-success-600" size={32} />
               </div>
-              <p className="text-3xl font-bold text-gray-900">{stats.happyTravelers}</p>
-              <p className="text-gray-500">Happy Travelers</p>
+              <p className="text-3xl font-bold text-gray-900">{stats.reviewCount}</p>
+              <p className="text-gray-500">Traveler Reviews</p>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -185,8 +190,8 @@ export default function Reviews() {
               <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">✈️</span>
               </div>
-              <p className="text-3xl font-bold text-gray-900">{stats.tours}</p>
-              <p className="text-gray-500">Successful Tours</p>
+              <p className="text-3xl font-bold text-gray-900">{stats.packages}</p>
+              <p className="text-gray-500">Tour Packages</p>
             </motion.div>
           </div>
         </div>

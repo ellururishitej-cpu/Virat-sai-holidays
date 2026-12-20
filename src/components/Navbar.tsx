@@ -68,14 +68,14 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-3">
+            <Link to="/" className="flex items-center gap-3 shrink-0">
               <img
   src="/logo-test.png"
   alt="Virat Sai Holidays"
-  className="h-12 md:h-14 w-auto"
+  className="h-14 md:h-16 w-auto shrink-0"
 />
               <div className="hidden sm:block">
-                <h1 className="text-lg md:text-xl font-bold text-gray-900">Virat Sai Holidays</h1>
+                <p className="text-lg md:text-xl font-bold text-gray-900 whitespace-nowrap">Virat Sai Holidays</p>
                 <p className="text-xs text-gray-500">Tours & Travels</p>
               </div>
             </Link>
@@ -86,7 +86,7 @@ export default function Navbar() {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                  className={`px-3 xl:px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all duration-200 ${
                     location.pathname === link.path
                       ? 'bg-primary-600 text-white shadow-md'
                       : 'text-gray-700 hover:bg-primary-50 hover:text-primary-700'
@@ -101,7 +101,7 @@ export default function Navbar() {
             <div className="hidden lg:flex items-center gap-3">
               <a
                 href="tel:+918919032184"
-                className="flex items-center gap-2 px-4 py-2 bg-secondary-500 hover:bg-secondary-600 text-white rounded-lg font-medium text-sm transition-all shadow-md hover:shadow-lg"
+                className="flex items-center gap-2 px-4 py-2 bg-secondary-500 hover:bg-secondary-600 text-white rounded-lg font-medium text-sm whitespace-nowrap transition-all shadow-md hover:shadow-lg"
               >
                 <Phone size={16} />
                 Call Now
