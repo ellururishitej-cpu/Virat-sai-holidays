@@ -29,6 +29,7 @@ export interface Package {
 export const domesticPackages: Package[] = [
   {
     id: 'kerala',
+    price: '₹14,400 onwards', // JustDial starting price
     name: 'Kerala Tour',
     destination: 'Kerala',
     duration: '4N/5D',
@@ -59,6 +60,7 @@ export const domesticPackages: Package[] = [
   },
   {
     id: 'manali',
+    price: '₹7,200 onwards', // JustDial starting price
     name: 'Manali Tour',
     destination: 'Manali',
     duration: '5N/6D',
@@ -149,6 +151,7 @@ export const domesticPackages: Package[] = [
   },
   {
     id: 'goa',
+    price: '₹7,200 onwards', // JustDial starting price
     name: 'Goa Beach Tour',
     destination: 'Goa',
     duration: '3N/4D',
@@ -163,7 +166,7 @@ export const domesticPackages: Package[] = [
     destination: 'Shirdi',
     duration: '3N/4D',
     places: ['Shirdi', 'Shani Shingnapur', 'Nasik'],
-    image: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80',
+    image: '/images/shirdi-temple.webp',
     type: 'domestic',
     highlights: ['Sai Baba Temple', 'Dwarkamai', 'Chavadi', 'Temple Tour']
   }
