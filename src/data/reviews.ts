@@ -87,18 +87,22 @@ export const reviews: Review[] = [
 ];
 
 /**
- * Honest, verifiable stats only — derived from the data actually on
- * this site (the testimonials above and the package catalogue), not
- * marketing round numbers. Update by adding real reviews/packages,
- * or replace with figures Rishi can back up (e.g. Google rating).
+ * Honest, verifiable stats only. Rating/review count are the public
+ * JustDial figures for Virat Sai Holidays, Vidya Nagar, Kurnool
+ * (checked Dec 2026: 4.7 rating, 24 ratings; established 2016).
+ * Package/place counts are derived from the catalogue on this site.
  */
-const averageRating =
-  reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
+export const justDialUrl =
+  'https://www.justdial.com/Kurnool/Virat-Sai-Holidays-Lakshmi-Nagar-Near-Christian-Assemble-Church-Vidya-Nagar/9999P8518-8518-220404185516-H6P9_BZDET';
 
 export const stats = {
-  /** Average of the testimonials shown on this site. */
-  rating: averageRating.toFixed(1),
-  reviewCount: String(reviews.length),
+  /** JustDial rating (Dec 2026). */
+  rating: '4.7',
+  /** JustDial ratings count, shown as 24+. */
+  reviewCount: '24+',
+  /** Established 2016 on JustDial. */
+  yearsExperience: '10+',
+  sinceYear: '2016',
   packages: String(allPackages.length),
   placesCovered: String(
     new Set(allPackages.flatMap((pkg) => pkg.places)).size

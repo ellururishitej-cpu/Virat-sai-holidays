@@ -78,7 +78,7 @@ export default function Home() {
               transition={{ duration: 0.6 }}
             >
               <span className="inline-block px-4 py-2 bg-secondary-500 text-white rounded-full text-sm font-semibold mb-6">
-                Your Trusted Travel Partner
+                Your Trusted Travel Partner — Since 2016
               </span>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
                 Explore India & The World With{' '}
@@ -140,7 +140,14 @@ export default function Home() {
                 <Star className="text-secondary-400" size={24} />
                 <div>
                   <p className="text-2xl font-bold">{stats.rating}/5</p>
-                  <p className="text-sm text-gray-300">{stats.reviewCount} Traveler Reviews</p>
+                  <p className="text-sm text-gray-300">{stats.reviewCount} JustDial Ratings</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <Award className="text-secondary-400" size={24} />
+                <div>
+                  <p className="text-2xl font-bold">{stats.yearsExperience} Years</p>
+                  <p className="text-sm text-gray-300">Experience Since {stats.sinceYear}</p>
                 </div>
               </div>
             </motion.div>
@@ -245,7 +252,7 @@ export default function Home() {
                 Your Journey, Our Priority
               </h2>
               <p className="text-gray-600 mb-8 leading-relaxed">
-                At Virat Sai Holidays, we believe every journey should be memorable. With years of experience in the travel industry, we provide personalized service, competitive prices, and 24/7 support to ensure your travel experience is nothing short of exceptional.
+                At Virat Sai Holidays, we believe every journey should be memorable. With 10+ years of experience since 2016, we provide personalized service, competitive prices, and 24/7 support to ensure your travel experience is nothing short of exceptional.
               </p>
 
               <div className="grid grid-cols-2 gap-6">
@@ -283,7 +290,7 @@ export default function Home() {
                   </div>
                   <div>
                     <p className="text-3xl font-bold text-gray-900">{stats.rating}/5</p>
-                    <p className="text-gray-500">from {stats.reviewCount} traveler reviews</p>
+                    <p className="text-gray-500">from {stats.reviewCount} JustDial ratings</p>
                   </div>
                 </div>
               </div>
@@ -312,7 +319,7 @@ export default function Home() {
                 ))}
               </div>
               <span className="text-2xl font-bold text-gray-900">{stats.rating}</span>
-              <span className="text-gray-500">/5 from {stats.reviewCount} reviews</span>
+              <span className="text-gray-500">/5 from {stats.reviewCount} JustDial ratings</span>
             </div>
           </motion.div>
 
