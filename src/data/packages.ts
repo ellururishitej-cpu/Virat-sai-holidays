@@ -166,7 +166,7 @@ export const domesticPackages: Package[] = [
     destination: 'Shirdi',
     duration: '3N/4D',
     places: ['Shirdi', 'Shani Shingnapur', 'Nasik'],
-    image: '/images/shirdi-temple.webp',
+    image: 'https://homecabservice.com/wp-content/uploads/2026/12/05-dest-shirdi-temple.webp',
     type: 'domestic',
     highlights: ['Sai Baba Temple', 'Dwarkamai', 'Chavadi', 'Temple Tour']
   }
