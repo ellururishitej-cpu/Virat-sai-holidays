@@ -1,4 +1,6 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import usePageMeta from '../hooks/usePageMeta';
 import { motion } from 'framer-motion';
 import { Search, Filter, Grid, List, X } from 'lucide-react';
 import PackageCard from '../components/PackageCard';
@@ -6,15 +8,28 @@ import PackageModal from '../components/PackageModal';
 import { domesticPackages, Package } from '../data/packages';
 
 export default function DomesticTours() {
+  usePageMeta(
+    'Domestic Tour Packages from Kurnool | Virat Sai Holidays',
+    'Explore domestic tour packages from Kurnool — Kerala, Kashmir, Goa, Rajasthan, Andaman, pilgrimage tours and more with Virat Sai Holidays.'
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDuration, setSelectedDuration] = useState<string>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [showFilters, setShowFilters] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<Package | null>(null);
+  const [searchParams] = useSearchParams();
+
+  // Footer / shared links like /domestic?package=kerala open that package.
+  useEffect(() => {
+    const id = searchParams.get('package');
+    if (id) {
+      const pkg = domesticPackages.find((item) => item.id === id);
+      if (pkg) setSelectedPackage(pkg);
+    }
+  }, [searchParams]);
 
   const durationOptions = [
     { value: 'all', label: 'All Durations' },
-    { value: '2N/4D', label: '2 Nights / 4 Days' },
     { value: '3N/4D', label: '3 Nights / 4 Days' },
     { value: '4N/5D', label: '4 Nights / 5 Days' },
     { value: '5N/6D', label: '5 Nights / 6 Days' },

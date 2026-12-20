@@ -5,14 +5,31 @@ export interface Package {
   duration: string;
   places: string[];
   image: string;
-  price?: string;
   highlights?: string[];
   type: 'domestic' | 'international';
+  /**
+   * Optional commercial details. Fill these in per package as real
+   * figures become available — the card and details popup display
+   * them automatically when present, and show a "call/WhatsApp for
+   * best price" prompt when they are absent. Do not put placeholder
+   * prices here.
+   * Example: price: '₹24,999 per person'
+   */
+  price?: string;
+  /** Day-by-day plan, e.g. ['Day 1: Arrive in Munnar', 'Day 2: ...'] */
+  itinerary?: string[];
+  inclusions?: string[];
+  exclusions?: string[];
+  /** e.g. '3-star hotels' */
+  hotelCategory?: string;
+  /** e.g. ['12 Jan 2027', '26 Jan 2027'] or ['Every Friday'] */
+  departureDates?: string[];
 }
 
 export const domesticPackages: Package[] = [
   {
     id: 'kerala',
+    price: '₹14,400 onwards', // JustDial starting price
     name: 'Kerala Tour',
     destination: 'Kerala',
     duration: '4N/5D',
@@ -42,11 +59,12 @@ export const domesticPackages: Package[] = [
     highlights: ['Scuba Diving', 'Beach Activities', 'Cellular Jail', 'Island Hopping']
   },
   {
-    id: 'sikkim-manali',
-    name: 'Sikkim & Manali Tour',
-    destination: 'Sikkim/Manali',
+    id: 'manali',
+    price: '₹7,200 onwards', // JustDial starting price
+    name: 'Manali Tour',
+    destination: 'Manali',
     duration: '5N/6D',
-    places: ['Gangtok', 'Manali', 'Rohtang Pass'],
+    places: ['Manali', 'Rohtang Pass', 'Solang Valley'],
     image: 'https://imgs.search.brave.com/92Rpis2hhNoEBDfh1jsTS_umGfCa_Ur32N26sNnshN8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvOTUx/MDQ1NjYyL3Bob3Rv/L3NpdHRpbmctaW4t/c29saXR1ZGUtYWdh/aW5zdC10aGUtbW91/bnRhaW4uanBnP3M9/NjEyeDYxMiZ3PTAm/az0yMCZjPWdKWU9m/aEQ5TVBSbmc2Yi1V/TXFDTXRkSkJjRlBp/eEpqVzNUNDRka19u/Wm89',
     type: 'domestic',
     highlights: ['Mountain Views', 'Adventure Sports', 'Monasteries', 'Hot Springs']
@@ -77,7 +95,7 @@ export const domesticPackages: Package[] = [
     destination: 'Varanasi',
     duration: '5N/6D',
     places: ['Kashi', 'Ayodhya', 'Gaya', 'Bodh Gaya'],
-    image: 'https://hblimg.mmtcdn.com/content/hubble/img/desttvimg/mmt/destination/t_trp/m_varanasi_tv_destination_img_6_l_1017_1526.jpg?im=Resize=(750,399)',
+    image: 'https://images.unsplash.com/photo-1561361058-c24cecae35ca?auto=format&fit=crop&w=800&q=80',
     type: 'domestic',
     highlights: ['Ganga Aarti', 'Temple Darshan', 'Sarnath', 'Boat Ride']
   },
@@ -117,7 +135,7 @@ export const domesticPackages: Package[] = [
     destination: 'Delhi/Agra',
     duration: '3N/4D',
     places: ['Delhi', 'Agra', 'Fatehpur Sikri'],
-    image: 'https://imgs.search.brave.com/pgachAnGdhaSsMYj5SDUOsBbTzKaH0zGx5RHE9fbujc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9scC1j/bXMtcHJvZHVjdGlv/bi5pbWdpeC5uZXQv/MjAyMy0xMC9TdG9j/a3N5dHhwZmRiNTY4/MjVVYWczMDBNZWRp/dW01NzIxNzEtUkZD/LmpwZz9hdXRvPWZv/cm1hdCxjb21wcmVz/cyZxPTcyJnc9MTQ0/MCZmaXQ9Y3JvcCZj/cm9wPWZhY2VzLGVk/Z2VzJmFyPTkxMjo1/NTA',
+    image: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&q=80',
     type: 'domestic',
     highlights: ['Taj Mahal', 'Red Fort', 'Qutub Minar', 'Agra Fort']
   },
@@ -133,9 +151,10 @@ export const domesticPackages: Package[] = [
   },
   {
     id: 'goa',
+    price: '₹7,200 onwards', // JustDial starting price
     name: 'Goa Beach Tour',
     destination: 'Goa',
-    duration: '2N/4D',
+    duration: '3N/4D',
     places: ['North Goa', 'South Goa'],
     image: 'https://imgs.search.brave.com/TrnIFTYqU6M8RKm29yQXTXynGMF8XHDyhQYGGFAd73A/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvNTIx/NjU2MzQ2L3Bob3Rv/L2JlYWNoLWluLWdv/YS1pbmRpYS5qcGc_/cz02MTJ4NjEyJnc9/MCZrPTIwJmM9ZlB0/WmJqdWl0RjdlUEdm/SGlVNTFBUjZNWXBi/Y2xtcU5YQUVXVGNM/d1RtRT0',
     type: 'domestic',
@@ -147,7 +166,7 @@ export const domesticPackages: Package[] = [
     destination: 'Shirdi',
     duration: '3N/4D',
     places: ['Shirdi', 'Shani Shingnapur', 'Nasik'],
-    image: 'http://saibabalives.org/assets/images/saibaba_unique.png',
+    image: 'https://homecabservice.com/wp-content/uploads/2026/12/05-dest-shirdi-temple.webp',
     type: 'domestic',
     highlights: ['Sai Baba Temple', 'Dwarkamai', 'Chavadi', 'Temple Tour']
   }
@@ -180,7 +199,7 @@ export const internationalPackages: Package[] = [
     destination: 'Singapore',
     duration: '4N/5D',
     places: ['Sentosa', 'Marina Bay', 'Universal Studios'],
-    image: 'https://images.pexels.com/photos/773965/pexels-photo-773965.jpeg?auto=compress&cs=tinysrgb&w=800',
+    image: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=80',
     type: 'international',
     highlights: ['Gardens by the Bay', 'Universal Studios', 'Night Safari', 'Orchard Road']
   },
@@ -239,7 +258,7 @@ export const internationalPackages: Package[] = [
     name: 'Sri Lanka & Ramayana Yatra',
     destination: 'Sri Lanka',
     duration: '6N/7D',
-    places: ['Colombo', 'Kandy', 'Nuwareliya', 'Ramayana Sites'],
+    places: ['Colombo', 'Kandy', 'Nuwara Eliya', 'Ramayana Sites'],
     image: 'https://imgs.search.brave.com/vyzbpJA-DL7YB5ByrXq2DbMSqtO4e7BaQ1reuCpGx4Y/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YW5k/ZXJvbi1pbWFnZXMu/Z3VtbGV0LmlvL2dh/bGxlcnkvbmV3LzIw/MjUvMDgvMDYvMTc1/NDQ3MTU3NzYwMS10/cmF2ZWwtdHJpcC10/by1zcmktbGFua2Eu/d2VicA',
     type: 'international',
     highlights: ['Ramayana Trail', 'Tea Gardens', 'Ancient Cities', 'Beaches']

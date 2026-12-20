@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, MapPin, Clock, Check, MessageCircle, Phone } from 'lucide-react';
+import { X, MapPin, Clock, Check, XCircle, MessageCircle, Phone, CalendarDays, BedDouble } from 'lucide-react';
 import { Package } from '../data/packages';
 
 interface PackageModalProps {
@@ -103,18 +103,92 @@ export default function PackageModal({ pkg, onClose }: PackageModalProps) {
               </div>
             )}
 
-            {/* What's Included */}
-            <div className="mb-6 p-4 bg-gray-50 rounded-xl">
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">Package Inclusions</h3>
-              <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-600">
-                <li className="flex items-center gap-2"><Check size={14} className="text-success-500" /> Accommodation</li>
-                <li className="flex items-center gap-2"><Check size={14} className="text-success-500" /> Transportation</li>
-                <li className="flex items-center gap-2"><Check size={14} className="text-success-500" /> Sightseeing</li>
-                <li className="flex items-center gap-2"><Check size={14} className="text-success-500" /> Meals (as per itinerary)</li>
-                <li className="flex items-center gap-2"><Check size={14} className="text-success-500" /> Tour Guide</li>
-                <li className="flex items-center gap-2"><Check size={14} className="text-success-500" /> 24/7 Support</li>
-              </ul>
+            {/* Price / booking prompt */}
+            <div className="mb-6 p-4 bg-secondary-50 border border-secondary-100 rounded-xl flex flex-wrap items-center justify-between gap-3">
+              {pkg.price ? (
+                <p className="text-gray-700">
+                  Starting from{' '}
+                  <span className="text-xl font-bold text-primary-700">{pkg.price}</span>
+                </p>
+              ) : (
+                <p className="font-medium text-gray-700">
+                  Best price on call / WhatsApp — fares change with dates &amp; group size.
+                </p>
+              )}
+              {(pkg.hotelCategory || (pkg.departureDates && pkg.departureDates.length > 0)) && (
+                <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+                  {pkg.hotelCategory && (
+                    <span className="flex items-center gap-1.5">
+                      <BedDouble size={16} className="text-primary-600" />
+                      {pkg.hotelCategory}
+                    </span>
+                  )}
+                  {pkg.departureDates && pkg.departureDates.length > 0 && (
+                    <span className="flex items-center gap-1.5">
+                      <CalendarDays size={16} className="text-primary-600" />
+                      {pkg.departureDates.join(', ')}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
+
+            {/* Itinerary (shown once Rishi adds the day-by-day plan) */}
+            {pkg.itinerary && pkg.itinerary.length > 0 && (
+              <div className="mb-6">
+                <h3 className="text-lg font-semibold text-gray-900 mb-3">Day-by-Day Itinerary</h3>
+                <ol className="space-y-2">
+                  {pkg.itinerary.map((day, idx) => (
+                    <li key={idx} className="flex gap-3 text-gray-600">
+                      <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary-100 text-primary-700 text-xs font-bold flex items-center justify-center">
+                        {idx + 1}
+                      </span>
+                      <span className="pt-1">{day}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+
+            {/* Inclusions */}
+            <div className="mb-6 p-4 bg-gray-50 rounded-xl">
+              <h3 className="text-lg font-semibold text-gray-900 mb-3">
+                {pkg.inclusions ? 'Package Inclusions' : 'Typical Inclusions'}
+              </h3>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-600">
+                {(pkg.inclusions ?? [
+                  'Accommodation',
+                  'Transportation',
+                  'Sightseeing',
+                  'Meals (as per itinerary)',
+                  'Tour Guide',
+                  '24/7 Support',
+                ]).map((item, idx) => (
+                  <li key={idx} className="flex items-center gap-2">
+                    <Check size={14} className="text-success-500 flex-shrink-0" /> {item}
+                  </li>
+                ))}
+              </ul>
+              {!pkg.inclusions && (
+                <p className="text-xs text-gray-400 mt-3">
+                  Exact inclusions for this package are confirmed on enquiry.
+                </p>
+              )}
+            </div>
+
+            {/* Exclusions */}
+            {pkg.exclusions && pkg.exclusions.length > 0 && (
+              <div className="mb-6 p-4 bg-gray-50 rounded-xl">
+                <h3 className="text-lg font-semibold text-gray-900 mb-3">Not Included</h3>
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-600">
+                  {pkg.exclusions.map((item, idx) => (
+                    <li key={idx} className="flex items-center gap-2">
+                      <XCircle size={14} className="text-red-400 flex-shrink-0" /> {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-3">

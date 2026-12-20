@@ -1,4 +1,6 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import usePageMeta from '../hooks/usePageMeta';
 import { motion } from 'framer-motion';
 import { Search, Filter, Grid, List, X } from 'lucide-react';
 import PackageCard from '../components/PackageCard';
@@ -6,11 +8,25 @@ import PackageModal from '../components/PackageModal';
 import { internationalPackages, Package } from '../data/packages';
 
 export default function InternationalTours() {
+  usePageMeta(
+    'International Tour Packages from Kurnool | Virat Sai Holidays',
+    'International tour packages with visa assistance — Dubai, Thailand, Singapore, Bali, Maldives, Europe and more from Virat Sai Holidays, Kurnool.'
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDuration, setSelectedDuration] = useState<string>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [showFilters, setShowFilters] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<Package | null>(null);
+  const [searchParams] = useSearchParams();
+
+  // Footer / shared links like /domestic?package=kerala open that package.
+  useEffect(() => {
+    const id = searchParams.get('package');
+    if (id) {
+      const pkg = internationalPackages.find((item) => item.id === id);
+      if (pkg) setSelectedPackage(pkg);
+    }
+  }, [searchParams]);
 
   const durationOptions = [
     { value: 'all', label: 'All Durations' },

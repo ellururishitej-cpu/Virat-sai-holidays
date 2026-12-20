@@ -1,10 +1,15 @@
 import { motion } from 'framer-motion';
+import usePageMeta from '../hooks/usePageMeta';
 import { Star, Quote, ChevronLeft, ChevronRight, User } from 'lucide-react';
 import { useState } from 'react';
 import ReviewCard from '../components/ReviewCard';
-import { reviews, stats } from '../data/reviews';
+import { reviews, stats, justDialUrl } from '../data/reviews';
 
 export default function Reviews() {
+  usePageMeta(
+    'Customer Reviews | Virat Sai Holidays',
+    'Rated 4.7 on JustDial with 24+ ratings. Read reviews from travelers who toured with Virat Sai Holidays, Kurnool, serving travelers since 2016.'
+  );
   const [currentPage, setCurrentPage] = useState(0);
   const reviewsPerPage = 6;
   const totalPages = Math.ceil(reviews.length / reviewsPerPage);
@@ -49,7 +54,10 @@ export default function Reviews() {
                 </div>
                 <span className="text-5xl font-bold text-white">{stats.rating}</span>
               </div>
-              <p className="text-primary-200">Based on {reviews.length}+ reviews</p>
+              <p className="text-primary-200">Rated {stats.rating} on JustDial from {stats.reviewCount} ratings • {stats.yearsExperience} years experience since {stats.sinceYear}</p>
+              <a href={justDialUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary-800 rounded-xl font-semibold hover:bg-primary-50 transition-colors">
+                Read reviews on JustDial
+              </a>
             </div>
           </motion.div>
         </div>
@@ -102,7 +110,7 @@ export default function Reviews() {
             className="text-center mb-10"
           >
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">All Reviews</h2>
-            <p className="text-gray-600">See what our happy travelers have to say about their experiences</p>
+            <p className="text-gray-600">A few experiences from our travelers — see all {stats.reviewCount} ratings on JustDial</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
@@ -149,7 +157,7 @@ export default function Reviews() {
       {/* Review Stats */}
       <section className="py-12 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -159,8 +167,8 @@ export default function Reviews() {
               <div className="w-16 h-16 bg-success-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <User className="text-success-600" size={32} />
               </div>
-              <p className="text-3xl font-bold text-gray-900">{stats.happyTravelers}</p>
-              <p className="text-gray-500">Happy Travelers</p>
+              <p className="text-3xl font-bold text-gray-900">{stats.reviewCount}</p>
+              <p className="text-gray-500">JustDial Ratings</p>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -173,7 +181,7 @@ export default function Reviews() {
                 <Star className="text-secondary-600 fill-secondary-500" size={32} />
               </div>
               <p className="text-3xl font-bold text-gray-900">{stats.rating}</p>
-              <p className="text-gray-500">Average Rating</p>
+              <p className="text-gray-500">JustDial Rating</p>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -185,8 +193,21 @@ export default function Reviews() {
               <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">✈️</span>
               </div>
-              <p className="text-3xl font-bold text-gray-900">{stats.tours}</p>
-              <p className="text-gray-500">Successful Tours</p>
+              <p className="text-3xl font-bold text-gray-900">{stats.packages}</p>
+              <p className="text-gray-500">Tour Packages</p>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="text-center p-6"
+            >
+              <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl">🏆</span>
+              </div>
+              <p className="text-3xl font-bold text-gray-900">{stats.yearsExperience} Years</p>
+              <p className="text-gray-500">Experience Since {stats.sinceYear}</p>
             </motion.div>
           </div>
         </div>

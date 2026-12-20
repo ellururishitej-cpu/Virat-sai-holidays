@@ -1,3 +1,5 @@
+import { allPackages } from './packages';
+
 export interface Review {
   id: string;
   name: string;
@@ -84,11 +86,27 @@ export const reviews: Review[] = [
   }
 ];
 
+/**
+ * Honest, verifiable stats only. Rating/review count are the public
+ * JustDial figures for Virat Sai Holidays, Vidya Nagar, Kurnool
+ * (checked Dec 2026: 4.7 rating, 24 ratings; established 2016).
+ * Package/place counts are derived from the catalogue on this site.
+ */
+export const justDialUrl =
+  'https://www.justdial.com/Kurnool/Virat-Sai-Holidays-Lakshmi-Nagar-Near-Christian-Assemble-Church-Vidya-Nagar/9999P8518-8518-220404185516-H6P9_BZDET';
+
 export const stats = {
-  happyTravelers: '10,000+',
-  destinations: '50+',
-  tours: '100+',
-  rating: '4.7'
+  /** JustDial rating (Dec 2026). */
+  rating: '4.7',
+  /** JustDial ratings count, shown as 24+. */
+  reviewCount: '24+',
+  /** Established 2016 on JustDial. */
+  yearsExperience: '10+',
+  sinceYear: '2016',
+  packages: String(allPackages.length),
+  placesCovered: String(
+    new Set(allPackages.flatMap((pkg) => pkg.places)).size
+  ),
 };
 
 export const services = [
@@ -165,81 +183,13 @@ export const faqs = [
 ];
 
 export const galleryImages = [
-  {
-    id: '1',
-    src: "/images/image1.png.png",
-    title: '',
-    category: ''
-  },
-  {
-    id: '2',
-    src: '/images/image2.png',
-    title: '',
-    category: ''
-  },
-  {
-    id: '3',
-    src: '/images/image3.png',
-  title: '',
-    category: ''
-  },
-  {
-    id: '4',
-    src: '/images/image4.png',
-    category: ''
-  },
-  {
-    id: '5',
-     src: '/images/IMAGE 7.jpg',
-  title: '',
-    category: ''
-  },
-  {
-    id: '6',
-    src: '/images/IMAGE 5.jpg',
-    title: '',
-    category: ''
-  },
-  {
-    id: '7',
-    src: "/images/IMAGE 8.jpg",
-    title: '',
-    category: ''
-  },
-  {
-    id: '8',
-    src: '/images/IMAGE 9.jpg',
-    title: '',
-    category: ''
-  },
-  {
-    id: '9',
-    src: '/images/IMAGE 6.jpg',
-    title: '',
-    category: ''
-  },
-  {
-    id: '10',
-    src: '',
-    title: '',
-    category: ''
-  },
-  {
-    id: '11',
-    src: '',
-    title: '',
-    category: ''
-  },
-  {
-    id: '12',
-    src: '',
-  title: '',
-    category: ''
-  },
-  {
-    id: '13',
-    src: '',
-  title: '',
-    category: ''
-  },
+  { id: '1', src: '/images/image1.png.png', title: 'Group tour at the Statue of Unity', category: 'Domestic' },
+  { id: '2', src: '/images/image2.png', title: 'Group tour moments', category: '' },
+  { id: '3', src: '/images/image3.png', title: 'Pilgrimage group tour', category: 'Domestic' },
+  { id: '4', src: '/images/image4.png', title: 'Group tour at Batu Caves, Malaysia', category: 'International' },
+  { id: '5', src: '/images/IMAGE 7.jpg', title: 'Temple visit on tour', category: '' },
+  { id: '6', src: '/images/IMAGE 5.jpg', title: 'Hill station group tour', category: '' },
+  { id: '7', src: '/images/IMAGE 8.jpg', title: 'Group tour moments', category: '' },
+  { id: '8', src: '/images/IMAGE 9.jpg', title: 'Temple visit on tour', category: '' },
+  { id: '9', src: '/images/IMAGE 6.jpg', title: 'Group at the airport', category: '' },
 ];

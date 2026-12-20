@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
+import usePageMeta from '../hooks/usePageMeta';
 import { Link } from 'react-router-dom';
-import { Plane, FileText, Shield, Map, Globe, Headphones, ArrowRight, Check } from 'lucide-react';
+import { Plane, FileText, Shield, Map, Globe, Headphones, ArrowRight, Check, type LucideIcon } from 'lucide-react';
 
-const iconMap: { [key: string]: React.ComponentType<{ size?: number; className?: string }> } = {
+const iconMap: { [key: string]: LucideIcon } = {
   Plane, FileText, Shield, Map, Globe
 };
 
@@ -13,7 +14,7 @@ const services = [
     description: 'Domestic and international flight bookings at competitive prices with instant confirmation. We partner with all major airlines to get you the best deals.',
     icon: 'Plane',
     features: ['All major airlines', 'Best price guarantee', '24/7 support', 'Easy cancellation & rescheduling', 'Group booking discounts', 'Corporate travel solutions'],
-    image: 'https://images.pexels.com/photos/62623/wing-plane-flying-sky-62623.jpeg?auto=compress&cs=tinysrgb&w=800'
+    image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'passport',
@@ -21,7 +22,7 @@ const services = [
     description: 'Complete assistance with passport application, renewal, and documentation. Our experts guide you through every step of the process.',
     icon: 'FileText',
     features: ['New passport application', 'Passport renewal', 'Tatkal service', 'Document verification', 'Appointment scheduling', 'Police verification assistance'],
-    image: 'https://images.pexels.com/photos/5936089/pexels-photo-5936089.jpeg?auto=compress&cs=tinysrgb&w=800'
+    image: 'https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'travel-insurance',
@@ -29,7 +30,7 @@ const services = [
     description: 'Comprehensive travel insurance coverage for all your trips worldwide. Travel with peace of mind knowing you are protected.',
     icon: 'Shield',
     features: ['Trip cancellation coverage', 'Medical emergencies', 'Baggage loss/delay', '24/7 emergency assistance', 'Flight delay compensation', 'Personal liability coverage'],
-    image: 'https://images.pexels.com/photos/7545230/pexels-photo-7545230.jpeg?auto=compress&cs=tinysrgb&w=800'
+    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'domestic-tours',
@@ -50,6 +51,10 @@ const services = [
 ];
 
 export default function Services() {
+  usePageMeta(
+    'Travel Services — Flights, Passport, Insurance | Virat Sai Holidays',
+    'Flight ticket booking, passport assistance, travel insurance and complete tour planning services by Virat Sai Holidays, Kurnool.'
+  );
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
@@ -96,6 +101,7 @@ export default function Services() {
                       <img
                         src={service.image}
                         alt={service.title}
+                        loading="lazy"
                         className="w-full h-full object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-r from-primary-900/50 to-transparent" />
@@ -162,7 +168,7 @@ export default function Services() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { icon: Headphones, title: '24/7 Support', desc: 'Round the clock assistance for all your queries' },
-              { icon: Shield, title: 'Trusted Service', desc: '10+ years of experience with 10,000+ happy travelers' },
+              { icon: Shield, title: 'Trusted Service', desc: 'Personalised service from our Kurnool & Anantapur team' },
               { icon: '💰', title: 'Best Prices', desc: 'Competitive pricing without compromising quality' },
               { icon: '🎯', title: 'Personalized', desc: 'Customized solutions for every traveler' }
             ].map((item, idx) => (

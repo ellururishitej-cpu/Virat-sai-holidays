@@ -1,9 +1,15 @@
 import { useState } from 'react';
+import usePageMeta from '../hooks/usePageMeta';
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, Clock, MessageCircle, Send, CheckCircle } from 'lucide-react';
 import { faqs } from '../data/reviews';
+import { domesticPackages, internationalPackages } from '../data/packages';
 
 export default function Contact() {
+  usePageMeta(
+    'Contact & Enquiry | Virat Sai Holidays, Kurnool',
+    'Contact Virat Sai Holidays in Kurnool for tour enquiries. Call or WhatsApp +91 8919032184.'
+  );
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -43,7 +49,7 @@ Message: ${formData.message}`;
       {/* Hero Section */}
       <section className="relative py-16 md:py-24 bg-gradient-to-r from-primary-700 to-primary-900">
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0 bg-[url('https://images.pexels.com/photos/5458340/pexels-photo-5458340.jpeg?auto=compress&cs=tinysrgb&w=1920')] bg-cover bg-center" />
+          <div className="absolute inset-0 bg-[url('https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1920')] bg-cover bg-center" />
         </div>
         <div className="relative max-w-7xl mx-auto px-4 text-center">
           <motion.div
@@ -172,20 +178,19 @@ Message: ${formData.message}`;
                       >
                         <option value="">Select destination</option>
                         <optgroup label="Domestic">
-                          <option value="Kerala">Kerala Tour</option>
-                          <option value="Kashmir">Kashmir Tour</option>
-                          <option value="Andaman">Andaman Tour</option>
-                          <option value="Goa">Goa Tour</option>
-                          <option value="Rajasthan">Rajasthan Tour</option>
-                          <option value="Varanasi">Varanasi Pilgrimage</option>
+                          {domesticPackages.map((pkg) => (
+                            <option key={pkg.id} value={pkg.name}>
+                              {pkg.name} ({pkg.duration})
+                            </option>
+                          ))}
                           <option value="Other Domestic">Other Domestic</option>
                         </optgroup>
                         <optgroup label="International">
-                          <option value="Thailand">Thailand Tour</option>
-                          <option value="Dubai">Dubai Tour</option>
-                          <option value="Singapore">Singapore Tour</option>
-                          <option value="Maldives">Maldives Tour</option>
-                          <option value="Europe">Europe Tour</option>
+                          {internationalPackages.map((pkg) => (
+                            <option key={pkg.id} value={pkg.name}>
+                              {pkg.name} ({pkg.duration})
+                            </option>
+                          ))}
                           <option value="Other International">Other International</option>
                         </optgroup>
                       </select>
